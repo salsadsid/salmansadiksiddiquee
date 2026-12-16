@@ -635,6 +635,7 @@ export const experiences: Experience[] = [
     summary: [
       "Leading a team of 4 engineers as top contributor on a device-lifecycle platform for a European medical-device manufacturer, spanning admin, customer, and white-label reseller portals.",
       "Shipped the warranty-renewal pipeline, AI email triage, RAG support chatbot, Shopify event broker, and an LMS with an AI quiz generator.",
+      "Recently built an in-house e-signature service, switchable with DocuSign, and an in-browser .xlsx editor with no spreadsheet library (its own ZIP layer and formula engine).",
     ],
     caseStudySlug: "device-platform",
   },
@@ -645,7 +646,8 @@ export const experiences: Experience[] = [
     period: "Jan 2026 - Present \u00b7 contract",
     summary: [
       "Top contributor on a delivered document-AI platform that turns scanned utility bills into audit-ready spreadsheets across five bill formats.",
-      "Built the geometric anchor engine and two-model extraction pipeline; also shipped analytics reporting features and the production-hardening pass (rate limiting, key custody, crash reporting, CI, accessibility) on a mobile language-learning app now heading to release.",
+      "Built the geometric anchor engine and two-model extraction pipeline; also shipped analytics reporting features.",
+      "Top contributor on two more products: a pre-release mobile language-learning app (RevenueCat subscriptions with plan limits enforced on the server, per-user LLM rate limits, voice-session cost tracking) and a retail catalogue platform now in staging (deployment, AES-GCM-encrypted backups tested by restore drills, staff login with authenticator-app MFA).",
     ],
     caseStudySlug: "utility-bill-extraction",
   },
@@ -685,9 +687,9 @@ export const skills: Record<string, string> = {
     "Claude Code (skills, subagents, MCP, parallel git worktrees), Cursor, Codex",
   Databases: "MongoDB (Mongoose), PostgreSQL, MySQL (Prisma), Firestore",
   "Integrations & Payments":
-    "Stripe, PayPal, SSLCommerz, bKash/Nagad, Shopify & WordPress APIs, SMS gateways, ZKTeco biometrics, PDF/OCR extraction (pdfjs-dist), ExcelJS",
+    "Stripe, PayPal, SSLCommerz, bKash/Nagad, RevenueCat, DocuSign, Shopify & WordPress APIs, SMS gateways, ZKTeco biometrics, PDF/OCR extraction (pdfjs-dist), ExcelJS",
   "Cloud, Ops & Testing":
-    "Vercel, DigitalOcean (VPS, PM2), Firebase/GCP Functions, Google Cloud Vision, Cloud Tasks, GitHub Actions CI, Sentry, Vitest, Jest, React Testing Library",
+    "Vercel, DigitalOcean (VPS, PM2), Docker, Nginx, Firebase/GCP Functions, Google Cloud Vision, Cloud Tasks, GitHub Actions CI, Sentry, Vitest, Jest, React Testing Library",
 };
 
 export const education = {
