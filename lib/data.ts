@@ -7,7 +7,8 @@ export interface Metric {
 export interface PipelineStage {
   label: string;
   detail: string;
-  usesModel: boolean;
+  // Set on every stage to show the "calls a model" legend and markers.
+  usesModel?: boolean;
   chips?: string[];
 }
 
@@ -17,6 +18,8 @@ export interface CaseStudySection {
   bullets?: string[];
   // Rendered as a steppable diagram in place of bullets.
   pipeline?: PipelineStage[];
+  // Figure caption for the diagram; defaults to "Fig. 1 · Pipeline".
+  pipelineLabel?: string;
 }
 
 export interface Decision {
@@ -232,8 +235,9 @@ export const caseStudies: CaseStudy[] = [
       "Firebase Functions",
       "OpenAI",
       "Upstash Vector",
+      "pdf-lib",
     ],
-    cardMetrics: ["3 portals", "8 subsystems", "Team of 4"],
+    cardMetrics: ["3 portals", "10 subsystems", "Team of 4"],
     headlineMetrics: [
       {
         value: "4",
@@ -242,9 +246,10 @@ export const caseStudies: CaseStudy[] = [
       },
       { value: "3", label: "portals", detail: "admin · customer · reseller" },
       {
-        value: "8",
+        value: "10",
         label: "subsystems shipped",
-        detail: "warranty · triage · RAG · sync · broker · realtime · QMS · LMS",
+        detail:
+          "warranty · triage · RAG · sync · broker · realtime · QMS · LMS · e-sign · sheets",
       },
       {
         value: "2",
@@ -301,6 +306,53 @@ export const caseStudies: CaseStudy[] = [
           "In-house training LMS (Next.js 15, React 19): an AI quiz generator using structured-output GPT-4o-mini (multiple-choice and matching questions with explanations), plus enrollment and certificate flows with public certificate verification.",
         ],
       },
+      {
+        heading: "In-house e-signature service",
+        body: "A second signature provider beside DocuSign, chosen in settings.",
+        bullets: [
+          "One service owns a request's whole life: the PDF is frozen when it is sent, the signer accepts an electronic-signing notice, the signature is stamped into its field, and a separate certificate of completion is issued.",
+          "The signing link is the whole authority to sign, so its token is never stored readable: a SHA-256 hash finds the request, and an AES-256-GCM copy exists only so the same link can be sent again.",
+          "Every state change is one conditional update, so a double click, a retry, or a second server instance cannot both win.",
+          "A scheduled pass expires overdue requests, re-sends invitations, and repairs any request that closed without its follow-up emails. Requests, emails, and certificates are in English or German.",
+        ],
+      },
+      {
+        heading: ".xlsx editor with no spreadsheet library",
+        body: "Staff correct uploaded Excel workbooks in the browser. Its own ZIP layer, reader, formula engine, and writer, covered by 450+ test cases.",
+        pipelineLabel: "Fig. 1 · Save path",
+        pipeline: [
+          {
+            label: "Unzip",
+            detail:
+              "Its own ZIP reader on the browser's Compression Streams. Uploads are untrusted, so it refuses ZIP64, encryption, and multi-disk archives and caps how much it will inflate.",
+          },
+          {
+            label: "Read",
+            detail:
+              "The XML parts become a plain model: sheets, cells, styles, merges, dropdowns, conditional formats, links, and pictures. Values stay raw so they format the way Excel would.",
+          },
+          {
+            label: "Edit",
+            detail:
+              "Cell edits and row inserts or deletes sit on top of the model; the workbook that was read is never changed. A delete that would break a reference is refused, never written as #REF!.",
+          },
+          {
+            label: "Recalculate",
+            detail:
+              "Formulas that depend on an edit are worked out live, but only those the engine reproduces exactly from the file's own saved values. Every other one keeps Excel's value and is flagged for Excel to recalculate.",
+          },
+          {
+            label: "Patch",
+            detail:
+              "The save patches the original XML as text and copies every other part of the ZIP byte for byte, so logos, comments, and print settings the model does not know about survive.",
+          },
+          {
+            label: "Verify",
+            detail:
+              "The written file is read back and refused unless every edited cell holds what was typed and every other formula reads as it did. Only then is it uploaded as a new version.",
+          },
+        ],
+      },
     ],
     decisions: [
       {
@@ -315,11 +367,20 @@ export const caseStudies: CaseStudy[] = [
         title: "SSE over WebSockets for the chatbot",
         body: "A one-directional token stream doesn't need a socket. Server-sent events ride plain HTTP, reconnect for free, and keep the streaming widget simple.",
       },
+      {
+        title: "Patch the file, don't rebuild it",
+        body: "Rebuilding a workbook from a model loses whatever the model does not know: newer-style dropdowns, logos, comments, print settings. Patching the XML as text and copying everything else byte for byte means the file that comes back is still the sender's file.",
+      },
+      {
+        title: "A formula engine that has to earn trust",
+        body: "A homegrown engine will disagree with Excel somewhere. A formula is only recalculated live if the engine reproduces exactly what Excel saved for it; everything else keeps Excel's value, and the saved file asks Excel to recalculate.",
+      },
     ],
     outcome: [
       "Spreadsheet- and email-based workflows replaced with one auditable system spanning three portals.",
       "A single registry now carries every device through warranty, support, and quality management.",
       "Support intake triaged by AI before a human touches it; documentation answerable through a cited, streaming chatbot.",
+      "Uploaded spreadsheets are corrected in the browser and saved as versions, without a round trip through desktop Excel.",
     ],
   },
   {

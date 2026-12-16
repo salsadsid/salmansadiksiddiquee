@@ -40,6 +40,9 @@ export function PipelineDiagram({
   const [interacted, setInteracted] = useState(false);
 
   const last = stages.length - 1;
+  // The model legend, filled markers and panel tag only apply to pipelines
+  // that say which stages call a model.
+  const showsModel = stages.some((s) => s.usesModel !== undefined);
 
   useEffect(() => {
     if (!inView || reduced || interacted || active >= last) return;
@@ -84,16 +87,18 @@ export function PipelineDiagram({
 
       <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border px-5 pt-4 pb-3">
         <span className="eyebrow">{label}</span>
-        <span className="flex items-center gap-4 font-mono text-[0.6875rem] text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
-            calls a model
+        {showsModel && (
+          <span className="flex items-center gap-4 font-mono text-[0.6875rem] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
+              calls a model
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="h-2 w-2 rounded-full border border-muted-foreground/70" />
+              no model call
+            </span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="h-2 w-2 rounded-full border border-muted-foreground/70" />
-            no model call
-          </span>
-        </span>
+        )}
       </figcaption>
 
       <ol
@@ -202,9 +207,11 @@ export function PipelineDiagram({
             <span className="text-[0.9375rem] font-semibold tracking-tight">
               {current.label}
             </span>
-            <span className="font-mono text-[0.6875rem] text-muted-foreground">
-              {current.usesModel ? "calls a model" : "no model call"}
-            </span>
+            {showsModel && (
+              <span className="font-mono text-[0.6875rem] text-muted-foreground">
+                {current.usesModel ? "calls a model" : "no model call"}
+              </span>
+            )}
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/85">
             {current.detail}
