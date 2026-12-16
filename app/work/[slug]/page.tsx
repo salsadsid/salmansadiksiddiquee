@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer";
 import { Navigation } from "@/components/navigation";
+import { PipelineDiagram } from "@/components/pipeline-diagram";
 import { Reveal } from "@/components/reveal";
 import { caseStudies } from "@/lib/data";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -139,14 +140,18 @@ export default async function CaseStudyPage({
         </Reveal>
 
         {/* What I built */}
-        <div className="mt-20 max-w-3xl">
+        <div className="mt-20">
           <Reveal>
             <SectionLabel>What I built</SectionLabel>
           </Reveal>
           <div>
             {cs.sections.map((section) => (
               <Reveal key={section.heading}>
-                <div className="border-t border-border py-8">
+                <div
+                  className={`max-w-3xl border-t border-border pt-8 ${
+                    section.pipeline ? "" : "pb-8"
+                  }`}
+                >
                   <h3 className="text-lg font-semibold tracking-tight">
                     {section.heading}
                   </h3>
@@ -172,6 +177,14 @@ export default async function CaseStudyPage({
                     </ul>
                   )}
                 </div>
+                {section.pipeline && (
+                  <div className="pb-8">
+                    <PipelineDiagram
+                      stages={section.pipeline}
+                      label="Fig. 1 · Pipeline"
+                    />
+                  </div>
+                )}
               </Reveal>
             ))}
           </div>
