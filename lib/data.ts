@@ -380,6 +380,7 @@ export const caseStudies: CaseStudy[] = [
       "Spreadsheet- and email-based workflows replaced with one auditable system spanning three portals.",
       "A single registry now carries every device through warranty, support, and quality management.",
       "Support intake triaged by AI before a human touches it; documentation answerable through a cited, streaming chatbot.",
+      "Customers sign registration forms through the platform's own e-signature service, live in production beside DocuSign.",
       "Uploaded spreadsheets are corrected in the browser and saved as versions, without a round trip through desktop Excel.",
     ],
   },
