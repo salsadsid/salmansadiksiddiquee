@@ -321,7 +321,7 @@ export const caseStudies: CaseStudy[] = [
       "Scanned utility bills in, audit-ready spreadsheets out \u2014 with a confidence score that says which rows a human still needs to read.",
     oneLiner:
       "A document-AI pipeline turning five utilities' PDF bills into validated Excel rows: geometric anchors, two-model consensus, and confidence routing. I was top contributor.",
-    role: "Full Stack Developer (Contract)",
+    role: "AI & Software Engineer (Contract)",
     company: "Simplifai Inc",
     period: "Jan 2026 - Aug 2026 \u00b7 delivered",
     stack: [
@@ -588,7 +588,7 @@ export const experiences: Experience[] = [
     caseStudySlug: "device-platform",
   },
   {
-    title: "Full Stack Developer (Contract)",
+    title: "AI & Software Engineer (Contract)",
     company: "Simplifai Inc",
     location: "Scarborough, ON, Canada \u00b7 Remote",
     period: "Jan 2026 - Present \u00b7 contract",
@@ -623,11 +623,11 @@ export const experiences: Experience[] = [
 ];
 
 export const skills: Record<string, string> = {
-  Languages: "JavaScript, TypeScript, SQL",
+  Languages: "JavaScript, TypeScript, Python, SQL",
   Frontend:
     "React 18/19, Next.js (App Router), Redux Toolkit, RTK Query, TanStack Query, Tailwind CSS, Material UI, shadcn/ui",
   Backend:
-    "Node.js, Express, REST & GraphQL APIs, Socket.io, queue & cron pipelines (QStash, Cloud Tasks), JWT, OAuth 2.0, RBAC",
+    "Node.js, Express, FastAPI, REST & GraphQL APIs, Socket.io, queue & cron pipelines (QStash, Cloud Tasks), JWT, OAuth 2.0, RBAC",
   "AI / LLM":
     "OpenAI & Gemini APIs, RAG (vector search, embeddings, reranking), structured outputs, SSE streaming, multi-model consensus & disagreement routing, OpenRouter",
   "AI-Assisted Development":
