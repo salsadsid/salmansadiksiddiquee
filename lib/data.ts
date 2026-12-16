@@ -4,10 +4,19 @@ export interface Metric {
   detail?: string;
 }
 
+export interface PipelineStage {
+  label: string;
+  detail: string;
+  usesModel: boolean;
+  chips?: string[];
+}
+
 export interface CaseStudySection {
   heading: string;
   body?: string;
   bullets?: string[];
+  // Rendered as a steppable diagram in place of bullets.
+  pipeline?: PipelineStage[];
 }
 
 export interface Decision {
@@ -318,7 +327,7 @@ export const caseStudies: CaseStudy[] = [
     order: "03",
     name: "Utility-Bill Extraction Engine",
     tagline:
-      "Scanned utility bills in, audit-ready spreadsheets out \u2014 with a confidence score that says which rows a human still needs to read.",
+      "Scanned utility bills in, audit-ready spreadsheets out, with a confidence score that says which rows a human still needs to read.",
     oneLiner:
       "A document-AI pipeline turning five utilities' PDF bills into validated Excel rows: geometric anchors, two-model consensus, and confidence routing. I was top contributor.",
     role: "AI & Software Engineer (Contract)",
@@ -368,22 +377,64 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "The pipeline",
         body: "Eight stages between an uploaded PDF and a validated spreadsheet.",
-        bullets: [
-          "Layout extraction (pdfjs-dist) pulls text with positional geometry, custom-rendered to preserve the spacing that column alignment depends on.",
-          "Format classification matches the bill against five built-in profiles plus a generic fallback; new formats are Firestore documents with detection keywords, cached five minutes, no redeploy.",
-          "Anchor recovery locates labelled values by position on the page, without calling a model.",
-          "Two models then extract independently and their per-field disagreement is recorded, not discarded.",
-          "Anchor values backfill and override model output, then normalization reconciles units, dates, and meter identity.",
-          "Validation applies field-range rules, routes ambiguous rows to an AI judge, then auto-accepts above 0.85 confidence and queues the rest with a computed review priority.",
-          "An accuracy report scores weighted field-level correctness against manually verified golden records.",
-          "Excel export writes per-format column templates, themselves Firestore-configurable.",
+        pipeline: [
+          {
+            label: "Layout",
+            usesModel: false,
+            detail:
+              "Layout extraction (pdfjs-dist) pulls text with positional geometry, custom-rendered to preserve the spacing that column alignment depends on.",
+          },
+          {
+            label: "Classify",
+            usesModel: false,
+            detail:
+              "Format classification matches the bill against five built-in profiles plus a generic fallback; new formats are Firestore documents with detection keywords, cached five minutes, no redeploy.",
+          },
+          {
+            label: "Anchors",
+            usesModel: false,
+            detail:
+              "Anchor recovery locates labelled values by position on the page, without calling a model.",
+          },
+          {
+            label: "Two models",
+            usesModel: true,
+            chips: ["Model A", "Model B"],
+            detail:
+              "Two models then extract independently and their per-field disagreement is recorded, not discarded.",
+          },
+          {
+            label: "Normalize",
+            usesModel: false,
+            detail:
+              "Anchor values backfill and override model output, then normalization reconciles units, dates, and meter identity.",
+          },
+          {
+            label: "Validate",
+            usesModel: true,
+            chips: ["\u2265 0.85 auto-accept", "< 0.85 review queue"],
+            detail:
+              "Validation applies field-range rules, routes ambiguous rows to an AI judge, then auto-accepts above 0.85 confidence and queues the rest with a computed review priority.",
+          },
+          {
+            label: "Score",
+            usesModel: false,
+            detail:
+              "An accuracy report scores weighted field-level correctness against manually verified golden records.",
+          },
+          {
+            label: "Export",
+            usesModel: false,
+            detail:
+              "Excel export writes per-format column templates, themselves Firestore-configurable.",
+          },
         ],
       },
       {
         heading: "Geometric anchors",
         body: "The core of the system, and the part I own most of.",
         bullets: [
-          "An anchor that finds a labelled total at a known position is free, deterministic, and returns the same answer on every run \u2014 none of which is true of a model call.",
+          "An anchor that finds a labelled total at a known position is free, deterministic, and returns the same answer on every run (none of which is true of a model call).",
           "Anchors are defined per format and edited through an admin surface rather than a deploy.",
         ],
       },
@@ -407,7 +458,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Anchors before the model, not after it",
-        body: "Geometric extraction costs nothing and repeats exactly. A confident anchor can skip the model call entirely \u2014 cheaper per bill, and the same document extracts identically every time, which is what makes a regression detectable at all.",
+        body: "Geometric extraction costs nothing and repeats exactly. A confident anchor can skip the model call entirely: cheaper per bill, and the same document extracts identically every time, which is what makes a regression detectable at all.",
       },
       {
         title: "Two models disagreeing beats one model's self-reported confidence",
@@ -419,7 +470,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "The failure mode worth designing against is the silent one",
-        body: "A utility changed its bill design mid-2025. New bills parsed cleanly, so nothing looked broken \u2014 but on the older ones the parser stopped reading early and dropped the total without raising anything. Errors announce themselves; wrong-but-plausible numbers don't.",
+        body: "A utility changed its bill design mid-2025. New bills parsed cleanly, so nothing looked broken, but on the older ones the parser stopped reading early and dropped the total without raising anything. Errors announce themselves; wrong-but-plausible numbers don't.",
       },
     ],
     outcome: [
