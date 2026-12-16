@@ -181,7 +181,7 @@ export default async function CaseStudyPage({
                   <div className="pb-8">
                     <PipelineDiagram
                       stages={section.pipeline}
-                      label="Fig. 1 · Pipeline"
+                      label={section.pipelineLabel ?? "Fig. 1 · Pipeline"}
                     />
                   </div>
                 )}
