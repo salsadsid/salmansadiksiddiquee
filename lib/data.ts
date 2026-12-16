@@ -332,7 +332,7 @@ export const caseStudies: CaseStudy[] = [
       "A document-AI pipeline turning five utilities' PDF bills into validated Excel rows: geometric anchors, two-model consensus, and confidence routing. I was top contributor.",
     role: "AI & Software Engineer (Contract)",
     company: "Simplifai Inc",
-    period: "Jan 2026 - Aug 2026 \u00b7 delivered",
+    period: "Jan 2026 - Present \u00b7 contract",
     stack: [
       "Next.js 14",
       "TypeScript",
